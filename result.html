@@ -1,0 +1,42 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Prediction Result</title>
+
+    <link rel="stylesheet" href="{{ url_for('static', filename='style.css') }}">
+</head>
+<body>
+
+<div class="container">
+
+    <h1>🌊 Flood Prediction Result</h1>
+
+    <h2>{{ prediction }}</h2>
+
+    {% if "Likely" in prediction %}
+        <p style="color:red;">
+            Heavy rainfall conditions indicate a possible flood risk.
+            Please stay alert and follow local weather advisories.
+        </p>
+    {% else %}
+        <p style="color:green;">
+            Current conditions indicate a low probability of flooding.
+        </p>
+    {% endif %}
+
+    <br>
+
+    <a href="/predict">
+        <button>Predict Again</button>
+    </a>
+
+    <a href="/">
+        <button>Home</button>
+    </a>
+
+</div>
+
+</body>
+</html>
